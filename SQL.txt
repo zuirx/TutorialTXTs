@@ -1,0 +1,146 @@
+1 SELECT * FROM Customers; 
+--> mostra todos os clientes
+
+2 SELECT City FROM Customers; 
+--> mostra todas as cidades dos clientes
+
+3 SELECT DISTINCT Country FROM Customers; 
+--> mostra todas cidades dos clientes - não repete
+
+4 SELECT * FROM Customers WHERE City = 'Berlin'; 
+--> mostra todos os clientes com cidade de Berlin
+
+5 SELECT * FROM Customers WHERE NOT City = 'Berlin'; 
+--> mostra todos os clientes que não seja a cidade de Berlin
+
+6 SELECT * FROM Customers WHERE CustomerID = 32; 
+--> mostra todos os clientes com numero ID 32
+
+7 SELECT * FROM Customers WHERE City = 'Berlin' AND PostalCode = 12209; 
+--> mostra todos os clientes com cidade de Berlin E codigo postal 12209
+
+8 SELECT * FROM Customers WHERE City = 'Berlin' OR City = 'London'; 
+--> mostra todos os clientes com cidade ou de Berlin ou London
+
+9 SELECT * FROM Customers ORDER BY City; 
+--> mostra cidades dos clientes em order crescente
+
+10 SELECT * FROM Customers ORDER BY City DESC; 
+--> mostra cidades dos clientes em order decrescente
+
+11 SELECT * FROM Customers ORDER BY Country, City; 
+--> mostra cidades e paises dos clientes em order crescente
+
+12 INSERT INTO Costumers ( CustomerName, Address, City, PostalCode, Country) 
+VALUES ( 'Hekkan Burger', 'Gateveien 15', 'Sandnes', '4306', 'Norway' ); 
+--> insere na coluna de clientes novo cliente com valores em cada entrada
+
+13 SELECT * FROM Customers WHERE PostalCode IS NULL; 
+--> mostra clientes com cod. postal vazio
+
+14 SELECT * FROM Customers WHERE PostalCode IS NOT NULL; 
+--> mostra clientes sem cod. postal vazio
+
+15 UPDATE Customers SET City = 'Oslo'; -> atualiza a cidade dos clientes para Oslo
+
+16 UPDATE Customers SET City = 'Oslo' WHERE Country = 'Norway'; 
+--> atualiza a cidade dos clientes com o país Norway para Oslo
+
+17 UPDATE Customers SET City = 'Oslo', Country = 'Norway' WHERE CustomerID = 32; 
+--> atualiza a cidade dos clientes com o país Norway e numero ID 32 para Oslo
+
+18 DELETE FROM Customers WHERE Country = 'Norway'; 
+--> deleta todos os clientes com país Norway
+
+19 SELECT MIN(Price) FROM Products; 
+--> seleciona produtos com menor preço
+
+20 SELECT MAX(Price) FROM Products; 
+--> seleciona produtos com maior preço
+
+21 SELECT Count(*) FROM Products WHERE Price = 18; 
+--> conta a quantidade de produtos com o preço de 18
+
+22 SELECT AVG(Price) FROM Products; 
+--> seleciona preço médio de produtos
+
+23 SELECT SUM(Price) FROM Products; 
+--> seleciona soma dos preços dos produtos
+
+24 SELECT * FROM Customers WHERE City LIKE 'a%'; 
+--> mostra as cidades dos clientes que começam com a letra a
+
+25 SELECT * FROM Customers WHERE City LIKE '%a'; 
+--> mostra as cidades dos clientes que terminam com a letra a
+
+26 SELECT * FROM Customers WHERE City LIKE '%a%'; 
+--> mostra as cidades dos clientes que contem com a letra a
+
+27 SELECT * FROM Customers WHERE City LIKE 'a%b'; 
+--> mostra as cidades dos clientes que começam com a letra a e termine com a letra b
+
+28 SELECT * FROM Customers WHERE City NOT LIKE 'a%'; 
+--> mostra as cidades dos clientes que não começam com a letra a
+
+29 SELECT * FROM Customers WHERE City LIKE '_a%'; 
+--> mostra as cidades dos clientes em que a segunda letra é a letra a
+
+30 SELECT * FROM Customers WHERE Country IN ('Norway','France'); 
+--> mostra funcionarios na cidade de Norway e France
+
+31 SELECT * FROM Customers WHERE Country NOT IN ('Norway','France'); 
+--> mostra os funcionarios exceto aqueles da cidade de Norway e France
+
+32 SELECT * FROM Products WHERE Price BETWEEN 10 AND 20; 
+--> mostra produtos com o preço entre 10 e 20
+
+33 SELECT * FROM Products WHERE Price NOT BETWEEN 10 AND 20; 
+--> mostra todos os produtos exceto aqueles com o preço entre 10 e 20
+
+34 SELECT * FROM Products WHERE PriceName BETWEEN 'Geitost' AND 'Pavlova'; 
+--> mostra todos os produtos com nomes entre Geitost e Pavlova
+
+35 SELECT CustomerName, Address, PostalCode AS Pno FROM Customers; 
+--> enquanto mostra endereço, cod. postal e nome do consumidor dos clientes, define cod. postal como Pno
+
+36 SELECT * FROM Customers AS Consumers; 
+--> alias de mostrar clientes como consumidores
+
+38 SELECT * FROM Orders LEFT JOIN Customers ON Orders.CustomerID = Customers.CustomerID; 
+--> "Insira as partes em falta na cláusula JOIN para juntar as duas tabelas Orders e Customers, 
+     utilizando o campo CustomerID em ambas as tabelas como a relação entre as duas tabelas."
+
+39 SELECT * FROM Orders INNER JOIN Customers ON Orders.CustomerID = Customers.CustomerID;
+--> "Escolha a cláusula JOIN correcta para selecionar todos os registos das duas tabelas
+     em que existe uma correspondência em ambas as tabelas."
+
+40 SELECT * FROM Orders RIGHT JOIN Customers ON Orders.CustomerID = Customers.CustomerID;
+--> "Escolha a cláusula JOIN correcta para selecionar todos os registos da tabela Customers
+     mais todas as correspondências na tabela Orders."
+
+41 SELECT COUNT (CustomerID), Country FROM Customers GROUP BY Country; 
+--> lista o numero de clientes em cada país
+
+42 SELECT COUNT (CustomerID), Country FROM Customers GROUP BY Country ORDER BY COUNT(CustomerID) DESC; 
+--> lista o numero de clientes em cada país, ordenado pelo país com mais clientes
+
+43 CREATE DATABASE testDB; 
+--> cria o banco de dados testDB
+
+44 DROP DATABASE testDB; 
+--> deleta o banco de dados testDB
+
+45 CREATE TABLE Persons (PersonID int, LastName varchar(255), FirstName varchar(255), Address varchar(255), City varchar(255)); 
+--> cria tabela persons, com paremetros de id como int, primeiro e ulimo nome, cidade e endereço com strings de caracter maximo de 255
+
+46 DROP TABLE Persons; 
+--> deleta a tabela persons
+
+47 TRUNCATE TABLE Persons; 
+--> deleta todos os dados dentro da tabela persons
+
+48 ALTER TABLE Persons ADD Birthday DATE; 
+--> altera a tabela pessoas para adicionar uma coluna do tipo date (data) com nome de aviversario
+
+49 ALTER TABLE Persons DROP COLUMN Birthday; 
+--> altera a tabela pessoas para remover uma coluna com nome de aniversario
