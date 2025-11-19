@@ -1,2 +1,2 @@
 # TutorialTXTs
-txt that I used to learn something (usually a language)
+txts que usei para aprender algo ou uma linguagem 
